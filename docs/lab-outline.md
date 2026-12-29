@@ -2,6 +2,19 @@
 
 This is the first-pass course design, based on the six domain headings and weights shared during planning. It is not a substitute for mapping to the official guide's detailed skills-measured bullets.
 
+## Provisional domain crosswalk
+
+The official page was unavailable during this planning pass. This crosswalk maps only the domain titles and weights shared by the learner; the practice focus and evidence are proposed course design, not quoted or verified sub-objectives.
+
+| Domain and weight | Proposed practice focus | Evidence |
+| --- | --- | --- |
+| Prepare agent architecture and SDLC processes (15–20%) | Define workflow boundaries, lifecycle, review points, and release process. | Design note, acceptance checklist, and implementation plan. |
+| Implement Tool Use and Environment Interaction (20–25%) | Configure scoped tools and context; produce a structured proposal from issue data. | Evidence-backed triage output with no unauthorized writes. |
+| Manage Memory, State, and Execution (10–15%) | Handle repeated and interrupted runs with explicit durable state and idempotency. | State model and repeat-run results. |
+| Perform Evaluation, Error Analysis, and Tuning (15–20%) | Measure output quality on labeled fixtures, analyze errors, and tune instructions. | Evaluation table, failure analysis, and targeted improvement. |
+| Orchestrate Multi-Agent Coordination (15–20%) | Divide analysis into focused roles and combine results with disagreement handling. | Role/handoff model and coordinated example. |
+| Implement Guardrails and Accountability (10–15%) | Limit permissions, treat issue content as untrusted, require approval, and preserve an audit trail. | Threat/control checklist and reviewed proposal. |
+
 ## Running scenario
 
 Learners improve a small TypeScript issue-tracker project while authoring GitHub Agentic Workflows that help triage issue reports. They begin with local fixtures and can optionally connect the workflow to a disposable GitHub repository. The capstone classifies an issue, suggests labels and an assignee, drafts a response, and waits for a person to approve any write.
@@ -71,6 +84,6 @@ Use the same structure for every lab, following the reference exercise's self-pa
 ## Open design work
 
 - Verify the exact certification and exam identifier; keep “GH-600” provisional until confirmed.
-- Add the detailed skills-measured bullets and map each lab to them.
+- Retrieve the official detailed skills-measured bullets and replace or refine this provisional crosswalk.
 - Confirm the current GitHub Agentic Workflows and Copilot prerequisites, then mark which activities are possible without paid access.
 - Choose the fixture format, workflow framework details, and the first lab's precise acceptance criteria.
