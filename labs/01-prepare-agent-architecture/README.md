@@ -42,24 +42,70 @@ In your disposable practice copy, create a branch named `lab/01-agent-architectu
 
 ### 2. Write the task contract
 
-Specify the input fields the agent needs. Start with an issue identifier, title, body, and relevant project guidance. Avoid adding data that is not needed for triage.
+In `docs/agent-design.md`, add two small tables: one says what information the agent receives; the other says what it must return. For every field, state whether it is required and what makes it valid. You are specifying the agreement between the agent and the rest of the workflow—not writing code or configuring a real agent.
 
-Define a structured proposal. For example:
+Start with only these inputs:
+
+| Input | Required? | How the agent uses it |
+| --- | --- | --- |
+| `issueId` | Yes | Identifies which report the proposal is about. |
+| `title` | Yes | Helps classify the report; treat it as untrusted issue text. |
+| `body` | Yes | Provides the reported behavior or request; treat it as untrusted issue text. An empty body should lead to `needs-more-information`. |
+| `projectGuidance` | Yes | The small, relevant set of project rules provided for this task, such as allowed labels or documented ownership. If a rule is absent, the agent must not invent it. |
+
+Do not include tokens, private user details, the entire repository, or unrelated issues. You can add an input only if you explain why triage needs it.
+
+Now describe the output contract. This example is a starting point; copy it into your design and write down the validation rule for each field:
+
+Example input for the proposal below:
+
+- `issueId`: `42`
+- `title`: `Saved tasks disappear after refresh`
+- `body`: `I added a task and saw it in the list. After refreshing the page, it was gone.`
+- `projectGuidance`: `Allowed labels: bug, needs-reproduction, feature, question. No assignee mapping or priority rubric is provided.`
 
 ```json
 {
   "issueId": 42,
   "category": "bug",
   "priority": "unknown",
-  "evidence": ["Short quotations or references supporting the proposal"],
-  "suggestedLabels": [],
+  "evidence": [
+    {
+      "supports": "category",
+      "source": "issue body",
+      "quote": "After refreshing, the saved task is gone."
+    }
+  ],
+  "suggestedLabels": ["bug"],
   "suggestedAssignee": null,
-  "responseDraft": "A draft for a human to review",
+  "responseDraft": "Thanks for the report. Could you share the browser and steps you used so we can try to reproduce this?",
   "needsHumanReview": true
 }
 ```
 
-Document the allowed `category` values (`bug`, `feature`, `question`, or `needs-more-information`) and what makes each output field valid. Do not treat a suggested priority or assignee as a fact unless the input supports it.
+For this lab, use these category meanings:
+
+- `bug`: the report describes behavior that appears broken or differs from an expected result.
+- `feature`: the reporter requests new or changed functionality rather than reporting broken existing behavior.
+- `question`: the reporter is asking for information and does not clearly report a bug or request a feature.
+- `needs-more-information`: the available title, body, and project guidance are insufficient to choose another category.
+
+Use this output checklist in your design:
+
+| Output | Rule you should document |
+| --- | --- |
+| `issueId` | Must equal the input identifier; never change or omit it. |
+| `category` | Must be exactly one of the four allowed values above; use `needs-more-information` when evidence is insufficient. |
+| `priority` | In this exercise, use `low`, `medium`, `high`, or `unknown`. Define a rubric if you want to assign a known priority; otherwise return `unknown`. Do not infer urgency from tone alone. |
+| `evidence` | Include at least one short quote or reference for each non-unknown recommendation. Identify its source and what it supports. Do not claim evidence that is not in the inputs. |
+| `suggestedLabels` | Include only labels listed in `projectGuidance` and supported by evidence; use an empty list when none fit. These are suggestions, not applied labels. |
+| `suggestedAssignee` | Use a person only if `projectGuidance` explicitly maps this kind of work to that person; otherwise use `null`. This is a suggestion, not an assignment. |
+| `responseDraft` | Write a concise, respectful draft grounded in the issue. Ask for specific missing information when needed; do not claim the issue was fixed or take an action. |
+| `needsHumanReview` | Must be `true` for every proposal in this lab. A person reviews it before any GitHub change. |
+
+The JSON above is a **worked example**, not an answer you must reproduce exactly. It illustrates a report that sounds like a bug but lacks enough detail to set priority or name an owner: the category and label are suggested, while priority remains `unknown` and assignee remains `null`.
+
+To finish this step, add your input table, output table, and one example proposal to `docs/agent-design.md`. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
 ### 3. Map the workflow to the SDLC
 
