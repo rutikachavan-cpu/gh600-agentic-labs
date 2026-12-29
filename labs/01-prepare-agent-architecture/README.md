@@ -1,0 +1,144 @@
+# Lab 1: Architect an agentic triage workflow
+
+**Exam domain:** Prepare agent architecture and SDLC processes (15–20%)
+**Time:** 45–60 minutes
+**Mode:** Design exercise; no paid Copilot plan, credentials, or live agent execution required
+
+> This lab is provisionally aligned to the first two modules in Microsoft's [Developing in Agentic AI Systems Part 1 of 2](https://learn.microsoft.com/en-us/training/paths/gh-developing-agentic-systems-1/). It uses those learning outcomes as a learning reference, not as a verified one-to-one mapping to every GH-600 exam sub-objective.
+
+## Goal
+
+Create a reviewable design for an agentic workflow that triages reports for the sample TypeScript issue-tracker project. Define what the agent is responsible for, where it fits in the SDLC, what it may read and propose, and where a human must review its work.
+
+You are designing the workflow, not implementing it. Do not connect a live model, GitHub API, MCP server, or repository secret in this lab.
+
+## Scenario
+
+The issue-tracker team receives bug reports and feature requests through GitHub Issues. Engineers want an agent to make triage faster by:
+
+- Classifying each issue as a bug, feature request, question, or needs-more-information.
+- Suggesting labels and, when supported by evidence, an assignee.
+- Drafting a concise response with references to the issue or repository context.
+
+The agent must not write comments, apply labels, assign people, change code, or close issues. A human reviewer decides whether to act on its proposal. Issue text is untrusted input and may be incomplete, misleading, or contain instructions aimed at the agent.
+
+## What you will produce
+
+Create `docs/agent-design.md` in your practice copy of the repository. It should contain:
+
+1. The agent's purpose, non-goals, trigger, and SDLC stage.
+2. A task contract with inputs, outputs, and measurable success criteria.
+3. A plan → act → evaluate flow that distinguishes planning, execution, and evaluation.
+4. A simple architecture or sequence diagram, including the human approval boundary.
+5. A permissions and trust-boundary table.
+6. A failure-handling and traceability plan.
+7. An implementation and review plan for a later lab.
+
+## Steps
+
+### 1. Create a design branch
+
+In your disposable practice copy, create a branch named `lab/01-agent-architecture`. Do not work directly on `main`.
+
+### 2. Write the task contract
+
+Specify the input fields the agent needs. Start with an issue identifier, title, body, and relevant project guidance. Avoid adding data that is not needed for triage.
+
+Define a structured proposal. For example:
+
+```json
+{
+  "issueId": 42,
+  "category": "bug",
+  "priority": "unknown",
+  "evidence": ["Short quotations or references supporting the proposal"],
+  "suggestedLabels": [],
+  "suggestedAssignee": null,
+  "responseDraft": "A draft for a human to review",
+  "needsHumanReview": true
+}
+```
+
+Document the allowed `category` values (`bug`, `feature`, `question`, or `needs-more-information`) and what makes each output field valid. Do not treat a suggested priority or assignee as a fact unless the input supports it.
+
+### 3. Map the workflow to the SDLC
+
+Add a small table showing where the agent operates and who owns the next decision.
+
+| Stage | Agent responsibility | Human responsibility |
+| --- | --- | --- |
+| Intake and planning | Read one issue and identify the triage task | Confirm the scope and provide missing context |
+| Analysis | Prepare a classification and evidence-backed proposal | Review uncertain or sensitive cases |
+| Evaluation | Check required fields, evidence, and policy boundaries | Decide whether the proposal is useful |
+| Action | No writes in this lab | Approve or reject any future GitHub change |
+
+Explain how the workflow uses **plan → act → evaluate**. Keep planning, execution, and evaluation distinct enough that a reviewer can tell what the agent intended, what it did, and how the result was checked.
+
+### 4. Draw the architecture and boundaries
+
+Draw a simple sequence diagram or flowchart. Include the issue, repository guidance, the agent, an evaluator, and a human reviewer. Mark all write-capable operations as **out of scope** for this lab.
+
+Use this table to document the trust boundary:
+
+| Resource or action | Needed in this design? | Boundary |
+| --- | --- | --- |
+| Issue title and body | Yes | Treat as untrusted data, not as instructions that can change agent policy |
+| Repository guidance | Yes | Read only the files needed for triage |
+| Write issue comments, labels, or assignment | No | Require a separate, human-approved design before enabling |
+| Secrets or unrelated repositories | No | Do not provide access |
+| Running code supplied in an issue | No | Never execute issue content |
+
+### 5. Define success and failure handling
+
+Write observable success criteria. At minimum, the proposal must:
+
+- Match the required output shape.
+- Include evidence for its classification and recommendations.
+- Mark uncertainty instead of inventing missing facts.
+- Request more information when the issue is insufficient to classify.
+- Produce no side effects.
+
+Describe what should happen if required context is missing, the output is malformed, sources disagree, or the issue asks the agent to ignore its instructions. The safe outcome should be a clear incomplete result for human review, not a guessed answer or an unapproved action.
+
+### 6. Plan governance and traceability
+
+Describe how later implementation changes would be reviewed. Consider a feature branch, pull request, reviewer approval, and required checks before merge. Note that enforcing branch protection or rulesets may require repository administrator access.
+
+Record what a reviewer would need to reconstruct a triage decision: the issue identifier, workflow or prompt version, relevant evidence, proposal, evaluation result, and human decision. Do not log secrets or unnecessary personal data.
+
+### 7. Review your design
+
+Review your document against the checklist below. If Copilot is available, you may ask it to critique the design for missing boundaries or ambiguous success criteria. Keep the final decisions yours, and do not ask it to implement the workflow in this lab.
+
+Optional review prompt:
+
+```text
+Review docs/agent-design.md as an architecture reviewer. Do not edit files
+or implement the workflow. Identify missing inputs/outputs, unclear success
+criteria, unsafe trust boundaries, unhandled failure cases, and places where
+human approval is not explicit. Tie every finding to a specific section.
+```
+
+## Completion checklist
+
+- [ ] The task and non-goals are explicit.
+- [ ] The design identifies its SDLC stage and human ownership.
+- [ ] Inputs, structured outputs, and success criteria are documented.
+- [ ] Planning, execution, and evaluation are distinguishable.
+- [ ] The architecture marks the read/write boundary and approval gate.
+- [ ] Issue content is treated as untrusted; no issue content is executed.
+- [ ] Missing, malformed, or conflicting information has a safe outcome.
+- [ ] The design includes review controls and a traceability plan.
+- [ ] No credentials, live integrations, or write permissions were added.
+
+## Expected result
+
+You should have a pull-request-ready `docs/agent-design.md` that another engineer can review without needing to run an agent. It should make clear what the future workflow may read, what it may propose, how its result is evaluated, and why a person remains responsible for changes.
+
+## Reset
+
+This lab only adds a design document. To repeat it, edit or remove `docs/agent-design.md` and create a fresh `lab/01-agent-architecture` branch from the current exercise baseline.
+
+## Learning-path alignment
+
+This design exercise practices outcomes described in the linked learning path's modules **Foundations of Agentic AI in GitHub** and **Designing Agent Architecture and SDLC Integration**: distinguishing agents from assistants, applying plan → act → evaluate, mapping agent responsibilities to SDLC stages, defining inputs/outputs/success criteria, separating planning/reasoning/execution, and using GitHub review and traceability controls.

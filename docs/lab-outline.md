@@ -23,9 +23,9 @@ Learners improve a small TypeScript issue-tracker project while authoring GitHub
 
 ### 1. Prepare agent architecture and SDLC processes — 15–20%
 
-**Practice:** Plan the triage workflow before implementing it. Define its trigger, inputs, repository context, output format, boundaries, and human review point. Put the design through a pull-request-style review.
+**Practice:** In [Lab 1](../labs/01-prepare-agent-architecture/README.md), plan the issue-triage workflow before implementing it. Define its task, SDLC stage, inputs, outputs, success criteria, architecture boundaries, governance, and human review point.
 
-**Completion evidence:** A workflow diagram or concise design note, a written acceptance checklist, and a small implementation plan that separates authoring, testing, review, and release.
+**Completion evidence:** A workflow diagram and design note, a written acceptance checklist, and an implementation plan that separates planning, execution, evaluation, review, and release. The lab is design-only; no credentials or live agent execution are required.
 
 ### 2. Implement tool use and environment interaction — 20–25%
 

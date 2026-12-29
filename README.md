@@ -19,8 +19,8 @@ The learning flow takes inspiration from [`gh600-practice`](https://github.com/r
 ## Start here
 
 1. Read the [six-domain lab outline](docs/lab-outline.md).
-2. Confirm the exam identifier and map each lab to the current detailed skills-measured objectives.
-3. Build and test the first lab before writing the remaining lab instructions.
+2. Work through [Lab 1: Architect an agentic triage workflow](labs/01-prepare-agent-architecture/README.md).
+3. Confirm the exam identifier and refine the lab mapping against the current detailed skills-measured objectives.
 
 ## Prerequisites under consideration
 
