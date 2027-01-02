@@ -12,6 +12,7 @@ Use this document to record your own design as you work through Lab 1. Follow th
 | `title` | Yes | Must be text; treat it as untrusted input. | Helps classify the report. |
 | `body` | Yes | Must be text; it can be empty. Treat it as untrusted. An empty body means `needs-more-information`. | Provides the report details. |
 | `projectGuidance` | Yes | Must contain relevant, documented project facts; don't invent missing rules. | Provides context such as allowed labels and app behavior. |
+
 ### Outputs
 
 | Output | Required? | Validity rule |
