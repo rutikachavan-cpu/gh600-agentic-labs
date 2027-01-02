@@ -57,14 +57,15 @@ Use this document to record your own design as you work through Lab 1. Follow th
 | Human action | The team may clarify the desired view, decide whether to pursue the feature, or defer it. | A recorded human decision; no product decision or GitHub write is made automatically. | The product team or authorized issue owner. |
 
 ## Step 5 Architecture and boundaries
+```mermaid
 flowchart LR
-    Issue["Issue #42 (untrusted input)<br/>Add due dates and overdue view"] --> Agent["Agent<br/>Bounded triage + flag ambiguity"]
-    Guidance["Project guidance<br/>Labels: bug, needs-reproduction,<br/>feature, question; no priority/assignee map"] --> Agent
+    Issue["Issue #42 (untrusted input)<br/>Title: Add due dates and an overdue view<br/>Body: Optional due dates, due-soon/overdue view,<br/>undated tasks stay in regular list"] --> Agent["Agent<br/>Plan bounded triage;<br/>note due-date view ambiguity"]
+    Guidance["Project guidance<br/>Tasks: title & optional notes only<br/>Allowed labels: bug, needs-reproduction,<br/>feature, question<br/>No priority rubric or assignee mapping"] --> Agent
 
-    Agent -->|"Draft: feature, evidence,<br/>priority: unknown, assignee: null"| Check["Task-contract check<br/>Fields, allowlist, evidence, review flag"]
+    Agent -->|"Draft: feature, evidence,<br/>priority: unknown, assignee: null,<br/>ask filter/sort/both"| Check["Task-contract check<br/>Validate required fields,<br/>allowed values, evidence,<br/>and human-review flag"]
 
     Check --> Pass["Pass: Present proposal for review"]
-    Check --> Fail["Fail: Flag issue; do not treat as ready"]
+    Check --> Fail["Fail: Flag problem;<br/>do not treat as ready for action"]
 
     Pass --> Human["Human reviewer<br/>Accept, revise, clarify, or defer"]
     Fail --> Human
