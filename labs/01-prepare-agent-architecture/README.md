@@ -24,7 +24,7 @@ The agent must not write comments, apply labels, assign people, change code, or 
 
 ## What you will produce
 
-Use `docs/agent-design.md` as your working design document. It starts with only a title so you can build your own design as you complete the steps; do not treat it as a completed answer. By the end, it should contain:
+Use `docs/agent-design.md` as your working design document. It contains empty table scaffolds for Step 3; complete them with your own decisions as you work through the lab. Do not treat the starter as a completed answer. By the end, it should contain:
 
 1. The agent's purpose, non-goals, trigger, and SDLC stage.
 2. A task contract with inputs, outputs, and measurable success criteria.
@@ -82,18 +82,20 @@ This is a **feature request**, not a bug report: the requester describes a real 
 
 ### 3. Write the task contract
 
-In `docs/agent-design.md`, add two small tables: one says what information the agent receives; the other says what it must return. For every field, state whether it is required and what makes it valid. Use the Issue #42 scenario below to make your own contract; the examples here explain the task, but the design document should contain your own decisions. You are specifying the agreement between the agent and the rest of the workflow—not writing code or configuring a real agent.
+In `docs/agent-design.md`, complete the two empty table scaffolds: one says what information the agent receives; the other says what it must return. For every field, state whether it is required and what makes it valid. You may copy the scaffold and example rows below instead of typing Markdown table syntax yourself. The practice is making and explaining the contract decisions—not memorizing Markdown or writing code or configuring a real agent.
+
+This table-writing activity is a hands-on way to practice agent architecture concepts. It is **not** a claim that the GH-600 exam requires you to create Markdown tables or this specific artifact. The lab's mapping to detailed exam objectives is provisional.
 
 Use the mock **Issue #42** above (also available in [`sample-app/fixtures/issues.json`](../../sample-app/fixtures/issues.json)) as your concrete example. The tasks you created and the missing due-date capability you observed are context for understanding the report; the agent's contract still uses the issue fields and project guidance below.
 
 Start with only these inputs:
 
-| Input | Required? | How the agent uses it |
-| --- | --- | --- |
-| `issueId` | Yes | Identifies which report the proposal is about. |
-| `title` | Yes | Helps classify the report; treat it as untrusted issue text. |
-| `body` | Yes | Provides the reported behavior or request; treat it as untrusted issue text. An empty body should lead to `needs-more-information`. |
-| `projectGuidance` | Yes | The small, relevant set of project rules and known app behavior for this task, such as allowed labels, documented ownership, and the current task fields and filters. If a rule is absent, the agent must not invent it. |
+| Input | Required? | Validity rule | How the agent uses it |
+| --- | --- | --- | --- |
+| `issueId` | Yes | Identifies the issue being triaged. | Links the proposal to the report. |
+| `title` | Yes | Must be text; treat it as untrusted issue content. | Helps classify the report. |
+| `body` | Yes | Must be text; it may be empty. Treat it as untrusted issue content. An empty body should lead to `needs-more-information`. | Provides the reported behavior or request. |
+| `projectGuidance` | Yes | Must contain only relevant, documented project rules and known app behavior. Do not invent rules that are absent. | Provides context such as allowed labels, documented ownership, and current app behavior. |
 
 Do not include tokens, private user details, the entire repository, or unrelated issues. You can add an input only if you explain why triage needs it.
 
@@ -134,20 +136,20 @@ For this lab, use these category meanings:
 
 Use this output checklist in your design:
 
-| Output | Rule you should document |
-| --- | --- |
-| `issueId` | Must equal the input identifier; never change or omit it. |
-| `category` | Must be exactly one of the four allowed values above; use `needs-more-information` when evidence is insufficient. |
-| `priority` | In this exercise, use `low`, `medium`, `high`, or `unknown`. Define a rubric if you want to assign a known priority; otherwise return `unknown`. Do not infer urgency from tone alone. |
-| `evidence` | Include at least one short quote or reference for each non-unknown recommendation. Identify its source and what it supports. Do not claim evidence that is not in the inputs. |
-| `suggestedLabels` | Include only labels listed in `projectGuidance` and supported by evidence; use an empty list when none fit. These are suggestions, not applied labels. |
-| `suggestedAssignee` | Use a person only if `projectGuidance` explicitly maps this kind of work to that person; otherwise use `null`. This is a suggestion, not an assignment. |
-| `responseDraft` | Write a concise, respectful draft grounded in the issue. Ask for specific missing information when needed; do not claim the issue was fixed or take an action. |
-| `needsHumanReview` | Must be `true` for every proposal in this lab. A person reviews it before any GitHub change. |
+| Output | Required? | Validity rule |
+| --- | --- | --- |
+| `issueId` | Yes | Must equal the input identifier; never change or omit it. |
+| `category` | Yes | Must be exactly one of the four allowed values above; use `needs-more-information` when evidence is insufficient. |
+| `priority` | Yes | Must be `low`, `medium`, `high`, or `unknown`. Define a rubric for known priorities; otherwise return `unknown`. Do not infer urgency from tone alone. |
+| `evidence` | Yes | Include at least one short quote or reference for each non-unknown recommendation. Identify its source and what it supports. Do not claim evidence that is not in the inputs. |
+| `suggestedLabels` | Yes | Include only labels listed in `projectGuidance` and supported by evidence; use an empty list when none fit. These are suggestions, not applied labels. |
+| `suggestedAssignee` | Yes | Use a person only if `projectGuidance` explicitly maps this kind of work to that person; otherwise use `null`. This is a suggestion, not an assignment. |
+| `responseDraft` | Yes | Write a concise, respectful draft grounded in the issue. Ask for specific missing information when needed; do not claim the issue was fixed or take an action. |
+| `needsHumanReview` | Yes | Must be `true` for every proposal in this lab. A person reviews it before any GitHub change. |
 
 The JSON above is a **worked example**, not an answer you must reproduce exactly. The user explains the team's deadline-tracking problem and requests a capability the app does not have, so the agent classifies it as a feature. It asks a focused question about the desired view without deciding product behavior for the team. Priority stays `unknown` and assignee stays `null` because the project guidance provides neither a priority rubric nor an ownership mapping.
 
-To finish this step, add your input table, output table, and one example proposal to `docs/agent-design.md`. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
+To finish this step, complete the input and output tables in `docs/agent-design.md` and add one example proposal. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
 ### 4. Map the workflow to the SDLC
 
