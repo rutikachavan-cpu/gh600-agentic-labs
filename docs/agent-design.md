@@ -46,3 +46,13 @@ Use this document to record your own design as you work through Lab 1. Follow th
   "needsHumanReview": true
 }
 ```
+
+## SDLC placement and plan-act-evaluate
+
+| Phase | What happens for Issue #42? | Output or check | Who owns the next decision? |
+| --- | --- | --- | --- |
+| Plan | The team wants to manage release deadlines more reliably. The app currently has no due-date field or due-date view. It is not yet clear whether “due soon or overdue” should be a filter, a sort, or both. | A bounded triage task using the issue title and body, plus relevant project guidance. | A human confirms the triage task is in scope and the available context is relevant. |
+| Act | The agent classifies the report and drafts a response asking how the team wants the due-date view to work. It does not change the app or GitHub. | A structured proposal with category, evidence, suggested label, unknown priority, no suggested assignee, and a response draft. | A human reviewer checks the proposal. |
+| Evaluate | Check that the proposal follows the output contract, that its evidence comes from the issue or project guidance, and that it does not guess priority or ownership. | A contract-check result. Unsupported recommendations remain `unknown`, `null`, or empty; the proposal still requires human review. | A human decides whether to accept, revise, or ask for more information. |
+| Human action | The team may clarify the desired view, decide whether to pursue the feature, or defer it. | A recorded human decision; no product decision or GitHub write is made automatically. | The product team or authorized issue owner. |
+
