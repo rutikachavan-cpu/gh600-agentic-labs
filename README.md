@@ -2,7 +2,7 @@
 
 Hands-on, exam-focused practice for engineers who already use GitHub Copilot and want to understand agentic workflow concepts by building them.
 
-> **[Open the Task Tracker app](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)** — try it in your browser; no install or account needed.
+> **[Open the Task Tracker app](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)** — after the first Pages deployment, try it in your browser; no install or account needed.
 
 > **Planning draft:** The repository has a working sample app and an initial Domain 1 lab. The remaining labs and detailed exam-objective mapping still need to be developed and reviewed.
 

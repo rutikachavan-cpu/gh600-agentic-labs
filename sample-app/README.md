@@ -6,9 +6,13 @@ The app gives learners a concrete project to discuss in agent design exercises. 
 
 ## Open the app
 
-Click to use the hosted app in your browser: **[Open Task Tracker](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)**.
+After GitHub Pages is enabled and the deployment workflow completes, use the hosted app in your browser: **[Open Task Tracker](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)**.
 
 No installation, Node.js, or GitHub account is required. Your tasks stay in this browser on this device; they are not uploaded or shared. Use the reset instructions below to clear them.
+
+### One-time repository setup
+
+After merging the Pages workflow, a repository administrator should open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow deploys the app on the next change to `sample-app/` on `main`; if needed, run **Actions → Deploy Task Tracker → Run workflow** to publish it. The README link works after that first successful deployment.
 
 This is intentionally a local learning app, not a production service:
 
