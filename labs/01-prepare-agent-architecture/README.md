@@ -90,12 +90,20 @@ Use the mock **Issue #42** above (also available in [`sample-app/fixtures/issues
 
 Start with only these inputs:
 
-| Input | Required? | Validity rule | How the agent uses it |
+You can use this copyable Markdown example as a reference when completing the Inputs table in `docs/agent-design.md`:
+
+```md
+## Task contract
+
+### Inputs
+
+| Field | Required? | Validity rule | Purpose |
 | --- | --- | --- | --- |
-| `issueId` | Yes | Identifies the issue being triaged. | Links the proposal to the report. |
-| `title` | Yes | Must be text; treat it as untrusted issue content. | Helps classify the report. |
-| `body` | Yes | Must be text; it may be empty. Treat it as untrusted issue content. An empty body should lead to `needs-more-information`. | Provides the reported behavior or request. |
-| `projectGuidance` | Yes | Must contain only relevant, documented project rules and known app behavior. Do not invent rules that are absent. | Provides context such as allowed labels, documented ownership, and current app behavior. |
+| `issueId` | Yes | Must identify the issue being triaged. | Links the proposal to the report. |
+| `title` | Yes | Must be text; treat it as untrusted input. | Helps classify the report. |
+| `body` | Yes | Must be text; it can be empty. Treat it as untrusted. An empty body means `needs-more-information`. | Provides the report details. |
+| `projectGuidance` | Yes | Must contain relevant, documented project facts; don't invent missing rules. | Provides context such as allowed labels and app behavior. |
+```
 
 Do not include tokens, private user details, the entire repository, or unrelated issues. You can add an input only if you explain why triage needs it.
 
