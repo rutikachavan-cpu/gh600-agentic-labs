@@ -145,16 +145,39 @@ To finish this step, add your input table, output table, and one example proposa
 
 ### 4. Map the workflow to the SDLC
 
-Add a small table showing where the agent operates and who owns the next decision.
+#### Concept refresher: plan → act → evaluate
 
-| Stage | Agent responsibility | Human responsibility |
-| --- | --- | --- |
-| Intake and planning | Read one issue and identify the triage task | Confirm the scope and provide missing context |
-| Analysis | Prepare a classification and evidence-backed proposal | Review uncertain or sensitive cases |
-| Evaluation | Check required fields, evidence, and policy boundaries | Decide whether the proposal is useful |
-| Action | No writes in this lab | Approve or reject any future GitHub change |
+An agentic workflow should make its work understandable and checkable:
 
-Explain how the workflow uses **plan → act → evaluate**. Keep planning, execution, and evaluation distinct enough that a reviewer can tell what the agent intended, what it did, and how the result was checked.
+- **Plan:** Turn the request into a bounded task. Identify the goal, relevant inputs, constraints, and anything that needs clarification. For Issue #42, the goal is to help the team manage deadlines; the existing app has no due-date field, and the desired due-soon view is not fully specified.
+- **Act:** Do the task within those boundaries. In this lab, the agent's action is to prepare the structured triage proposal from Step 3. It does **not** create a GitHub issue, change the app, assign an engineer, or promise a feature.
+- **Evaluate:** Check the result against the task contract before presenting it. Does it use an allowed category? Is its evidence in the issue or project guidance? Did it avoid guessing priority and ownership? Does it flag the open question about the due-date view?
+- **Human decision:** A person reviews the evaluated proposal and decides what should happen next. Human approval is not the same as the agent evaluating its own output.
+
+These are logical responsibilities; they do not have to be separate AI agents or separate programs. Keeping them distinct in your design makes it clear what the workflow intended, what it produced, and how the result was checked.
+
+#### Practice: map Issue #42 through the SDLC
+
+In `docs/agent-design.md`, add a section called `## SDLC placement and plan-act-evaluate`. Fill in this table for the due-date request. Use the prompts in each row to explain the concept in this scenario; don't just copy the headings.
+
+| Phase | What happens for Issue #42? | Output or check | Who owns the next decision? |
+| --- | --- | --- | --- |
+| Plan | What is the team's goal? What app context and constraints matter? What requirement is still unclear? | A bounded triage task and the relevant inputs from your Step 3 contract. | Who confirms the task is understood and in scope? |
+| Act | What does the agent prepare, and what must it not change? | The structured proposal from Step 3, including its category, evidence, and response draft. | Who reviews the proposal? |
+| Evaluate | How will you check the proposal against its contract and evidence? What should happen to unsupported assumptions? | A pass/fail or needs-human-review result; unsupported priority and assignee remain `unknown` and `null`. | Who decides whether a failed or uncertain proposal can proceed? |
+| Human action | What might the team choose to do after review? | A decision to clarify the due-soon view, create or refine work, or defer it. | A human owner; the agent does not make this product decision. |
+
+Then add two or three sentences explaining how the phases differ. In particular, explain why **Act** means preparing a proposal in this lab, while implementing due dates or changing GitHub would require a separate human decision.
+
+#### Check your understanding
+
+Before moving on, answer these in your design notes:
+
+1. What is the agent's bounded task in this example?
+2. What artifact does the agent produce, and what does it evaluate before returning it?
+3. Which decision stays with the product team?
+
+Compare your answers with this self-check: the agent triages the request, it returns and validates a structured proposal against the agreed contract and evidence, and the team decides the precise due-date behavior and whether to implement it. If your design lets the agent silently make that product decision or write changes, revise its boundaries.
 
 ### 5. Draw the architecture and boundaries
 
