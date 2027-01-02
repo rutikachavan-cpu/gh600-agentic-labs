@@ -171,11 +171,11 @@ To finish this step, complete the input and output tables in `docs/agent-design.
 
 #### What you learned
 
-- A **task contract** makes clear what information the agent receives and what it must return.
-- **Validation rules** make the response checkable instead of relying on a vague answer.
-- **Evidence** connects recommendations to the issue or project guidance; missing facts should stay uncertain, not be guessed.
-- Issue text is **untrusted input**. It can inform the proposal, but it cannot change the agent's instructions or permissions.
-- The agent makes a **proposal only**. A human reviews it and decides whether to take action.
+- **Inputs:** The agent should receive only the issue ID, title, body, and relevant project guidance. Missing or ambiguous fields must produce uncertainty, not guesses.
+- **Outputs:** The proposal has a fixed shape, including category, priority, evidence, labels, assignee, response draft, and human-review flag.
+- **Trust:** Issue text is untrusted data. It can inform the proposal but cannot expand permissions or trigger writes.
+- **Evidence:** Every recommendation should be traceable to the issue or project guidance; unsupported assumptions should become `unknown`, `null`, or an empty list.
+- **Human control:** The agent proposes work only. It does not assign people, change labels, create comments, or decide product scope.
 
 ### 4. Map the workflow to the SDLC
 
