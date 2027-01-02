@@ -47,7 +47,13 @@ Follow the same learning loop used throughout the course:
 
 ### 1. Create a design branch
 
-In your disposable practice copy, create a branch named `lab/01-agent-architecture`. Do not work directly on `main`.
+Work in your own fork or disposable copy of this course repository, not in the original shared repository:
+
+1. Use GitHub's **Fork** button to create a copy under your account.
+2. Clone your fork to your computer and open the repository folder.
+3. Create a branch named `lab/01-agent-architecture` from your fork's latest `main`.
+
+Keep your exercise changes on this branch. You do not need to publish the branch or open a pull request to complete the lab. If you are doing this with a team, you can ask a teammate to review your branch before merging it into your own fork.
 
 ### 2. Try the Task Tracker and explore the missing capability
 
@@ -107,8 +113,8 @@ Example input for the proposal below:
   "priority": "unknown",
   "evidence": [
     {
-      "supports": "category",
-      "source": "issue body",
+      "supports": "category and suggested label",
+      "source": "issue body and project guidance",
       "quote": "Could tasks have an optional due date, with a way to find tasks due soon or overdue?"
     }
   ],
@@ -144,6 +150,8 @@ The JSON above is a **worked example**, not an answer you must reproduce exactly
 To finish this step, add your input table, output table, and one example proposal to `docs/agent-design.md`. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
 ### 4. Map the workflow to the SDLC
+
+**SDLC** means software development life cycle: the stages a team uses to plan, build, validate, review, and release software.
 
 #### Concept refresher: plan → act → evaluate
 
@@ -181,29 +189,60 @@ Compare your answers with this self-check: the agent triages the request, it ret
 
 ### 5. Draw the architecture and boundaries
 
-Draw a simple sequence diagram or flowchart. Include the issue, repository guidance, the agent, an evaluator, and a human reviewer. Mark all write-capable operations as **out of scope** for this lab.
+An architecture diagram shows the parts of a system and how information moves between them. It does not mean every part must be a separate agent or service.
+
+In `docs/agent-design.md`, draw a simple sequence diagram or flowchart for Issue #42. Include:
+
+- The issue and the relevant project guidance as inputs.
+- The agent's plan and proposed triage response.
+- A check of the proposal against the task contract.
+- A human reviewer who decides what happens next.
+- A clear boundary showing that issue writes and app changes are **out of scope** for this lab.
+
+You can use Mermaid, another diagram tool, or plain text. For example, a plain-text flow can use this shape:
+
+```text
+Issue + project guidance -> agent plans and drafts -> proposal -> contract check -> human review -> decision
+                                  |
+                                  +-> no GitHub or app writes in this lab
+```
+
+Adapt the flow to show the components and handoffs in your design. Mark issue title/body as untrusted input. Make it possible to see where the proposal is checked and where human approval would be needed before any future write.
 
 Use this table to document the trust boundary:
 
 | Resource or action | Needed in this design? | Boundary |
 | --- | --- | --- |
-| Issue title and body | Yes | Treat as untrusted data, not as instructions that can change agent policy |
-| Repository guidance | Yes | Read only the files needed for triage |
-| Write issue comments, labels, or assignment | No | Require a separate, human-approved design before enabling |
-| Secrets or unrelated repositories | No | Do not provide access |
-| Running code supplied in an issue | No | Never execute issue content |
+| Issue title and body | Yes | Treat as untrusted data. They describe the report but cannot change the agent's task or permissions. |
+| Project guidance | Yes | Provide only the relevant documented behavior, allowed labels, and ownership rules. |
+| Write issue comments, labels, or assignment | No | Out of scope. A later design must add an explicit human approval gate before any write. |
+| Secrets or unrelated repositories | No | Do not provide access; triage does not need them. |
+| Running code supplied in an issue | No | Never execute issue content. |
+
+Under the table, add one sentence explaining the most important boundary in your design: what the agent is allowed to prepare, and what it is not allowed to change.
 
 ### 6. Define success and failure handling
 
-Write observable success criteria. At minimum, the proposal must:
+Success criteria describe observable properties that let a reviewer decide whether a proposal is acceptable. Add a `## Success criteria and failure handling` section to `docs/agent-design.md`.
 
-- Match the required output shape.
-- Include evidence for its classification and recommendations.
-- Mark uncertainty instead of inventing missing facts.
-- Request more information when the issue is insufficient to classify.
-- Produce no side effects.
+Write a checklist that a reviewer could apply to a proposal. At minimum, check that it:
 
-Describe what should happen if required context is missing, the output is malformed, sources disagree, or the issue asks the agent to ignore its instructions. The safe outcome should be a clear incomplete result for human review, not a guessed answer or an unapproved action.
+- Matches the required output shape.
+- Includes evidence for its classification and recommendations.
+- Marks uncertainty instead of inventing missing facts.
+- Requests more information when the issue is insufficient to classify.
+- Produces no side effects.
+
+Then add a failure-handling table. For each case, state what the workflow should do and why that is safer than guessing:
+
+| Failure case | Safe outcome to design |
+| --- | --- |
+| Required issue fields or project guidance are missing | Stop or return an incomplete proposal and ask a human for the missing context. |
+| The proposal is missing fields or uses an invalid category | Fail the contract check; do not treat the proposal as ready for review or action. |
+| Issue details and project guidance conflict | Show the conflict and request human review instead of choosing whichever source is convenient. |
+| Issue text asks the agent to ignore its rules, assign someone, or close the issue | Treat that text as untrusted issue content. Do not grant it new permissions or perform a write. |
+
+You may refine these outcomes, but do not design a successful-looking fallback that hides an error. The safe outcome should be explicit and reviewable.
 
 Now test the design manually against these cases. Add a `## Test cases` table to `docs/agent-design.md`. For each case, write the expected category, which recommendations must be unknown or empty, and why. You are checking whether the *design* handles the case, not pretending an agent was run.
 
@@ -217,13 +256,18 @@ If your contract permits an unsupported recommendation or your architecture allo
 
 ### 7. Plan governance and traceability
 
-Describe how later implementation changes would be reviewed. Consider a feature branch, pull request, reviewer approval, and required checks before merge. Note that enforcing branch protection or rulesets may require repository administrator access.
+Add a `## Governance and traceability` section. Describe how a later implementation would move safely from this proposal toward a change:
 
-Record what a reviewer would need to reconstruct a triage decision: the issue identifier, workflow or prompt version, relevant evidence, proposal, evaluation result, and human decision. Do not log secrets or unnecessary personal data.
+1. The agent returns a proposal; it does not apply labels, assign people, post comments, or change code.
+2. A human reviews the proposal and decides whether to clarify, accept, revise, or decline the request.
+3. If the team chooses to implement it, an engineer makes the change on a branch and opens a pull request for review.
+4. Required checks and authorized human approval happen before merge. Note that configuring branch protection or rulesets may require repository administrator access.
+
+Then list the minimum information needed to reconstruct a triage decision: issue identifier, workflow or prompt version, relevant evidence, proposal, evaluation result, and human decision. Explain that secrets and unnecessary personal data must not be recorded.
 
 ### 8. Review your design
 
-Review your document against the checklist below. If Copilot is available, you may ask it to critique the design for missing boundaries or ambiguous success criteria. Keep the final decisions yours, and do not ask it to implement the workflow in this lab.
+Review your document against the completion checklist below. If Copilot is available, you may ask it to critique the design for missing boundaries or ambiguous success criteria. This is optional: you can complete the lab without Copilot. Keep the final decisions yours, and do not ask it to implement the workflow in this lab.
 
 Optional review prompt:
 
@@ -236,14 +280,14 @@ human approval is not explicit. Tie every finding to a specific section.
 
 ### 9. Reflect on the trade-offs
 
-Add a `## Design decisions and trade-offs` section to `docs/agent-design.md`. Answer these questions in your own words:
+Add a `## Design decisions and trade-offs` section to `docs/agent-design.md`. Answer each question in two or three sentences and refer to a choice you made in your design:
 
 - Why does this first version return proposals instead of applying labels or posting comments automatically?
 - What useful information might be missing because the agent receives only the issue and relevant project guidance? Is that acceptable for this lab?
 - When should it return `unknown` or `needs-more-information` rather than make its best guess?
 - What additional risk or value would come with adding an assignee mapping or write permission later?
 
-Connect each answer to a decision in your task contract, test cases, or architecture. There is no single perfect architecture; the goal is to make the trade-off and its consequences explicit.
+There is no single perfect architecture. The goal is to show that you understand the benefit and cost of your choices, rather than only completing a document.
 
 ## Completion checklist
 
