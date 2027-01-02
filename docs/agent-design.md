@@ -75,9 +75,7 @@ flowchart LR
     end
     Human -.-> NoWrites
 ```
-    Step 6 Success criteria and failure handling
-
-    ## Success criteria and failure handling for Issue #42
+## Step 6 Success criteria and failure handling
 
 ### Success criteria
 
