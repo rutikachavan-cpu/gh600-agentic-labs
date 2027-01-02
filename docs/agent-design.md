@@ -28,27 +28,21 @@ Use this document to record your own design as you work through Lab 1. Follow th
 
 ### Example proposal
 
-Add one example proposal based on Issue #42 or another synthetic issue. Check it against the contract above.
-
 ```json
 {
   "issueId": 42,
   "category": "feature",
   "priority": "unknown",
-  "evidence": [],
-  "suggestedLabels": [],
+  "evidence": [
+    {
+      "supports": "category and suggested label",
+      "source": "issue body and project guidance",
+      "quote": "Could tasks have an optional due date, with a way to find tasks due soon or overdue?"
+    }
+  ],
+  "suggestedLabels": ["feature"],
   "suggestedAssignee": null,
-  "responseDraft": "",
+  "responseDraft": "Thanks for describing how your team tracks release deadlines. We can review adding optional due dates and a way to find upcoming or overdue tasks. Would you prefer that view to be a filter, a sort, or both?",
   "needsHumanReview": true
 }
 ```
-
-Replace the empty or worked values with your own proposal. At minimum, classify the issue, identify evidence, decide the allowed label or an empty list, preserve `null` where ownership is unknown, and keep the human-review flag enabled.
-
-## Learnings from Step 3
-
-Write two or three sentences about what you learned:
-
-- How did defining inputs and outputs change the way you think about agent behavior?
-- What uncertainty did the contract make explicit?
-- Why must a human remain in control of the workflow?
