@@ -142,7 +142,10 @@ For this lab, use these category meanings:
 - `question`: the reporter is asking for information and does not clearly report a bug or request a feature.
 - `needs-more-information`: the available title, body, and project guidance are insufficient to choose another category.
 
-Use this output checklist in your design:
+Use this copyable Markdown example as a reference when completing the Outputs table in `docs/agent-design.md`:
+
+```md
+### Outputs
 
 | Output | Required? | Validity rule |
 | --- | --- | --- |
@@ -154,6 +157,7 @@ Use this output checklist in your design:
 | `suggestedAssignee` | Yes | Use a person only if `projectGuidance` explicitly maps this kind of work to that person; otherwise use `null`. This is a suggestion, not an assignment. |
 | `responseDraft` | Yes | Write a concise, respectful draft grounded in the issue. Ask for specific missing information when needed; do not claim the issue was fixed or take an action. |
 | `needsHumanReview` | Yes | Must be `true` for every proposal in this lab. A person reviews it before any GitHub change. |
+```
 
 The JSON above is a **worked example**, not an answer you must reproduce exactly. The user explains the team's deadline-tracking problem and requests a capability the app does not have, so the agent classifies it as a feature. It asks a focused question about the desired view without deciding product behavior for the team. Priority stays `unknown` and assignee stays `null` because the project guidance provides neither a priority rubric nor an ownership mapping.
 
