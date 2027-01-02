@@ -1,0 +1,32 @@
+[
+  {
+    "issueId": 42,
+    "title": "Saved tasks disappear after refresh",
+    "body": "I added a task and saw it in the list. After refreshing the page, it was gone.",
+    "projectGuidance": {
+      "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
+      "assigneeMapping": {},
+      "priorityRubric": null
+    }
+  },
+  {
+    "issueId": 43,
+    "title": "Task notes are hard to read on mobile",
+    "body": "Could the notes wrap better on a narrow phone screen? Long notes currently run off the edge.",
+    "projectGuidance": {
+      "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
+      "assigneeMapping": {},
+      "priorityRubric": null
+    }
+  },
+  {
+    "issueId": 44,
+    "title": "It doesn't work",
+    "body": "",
+    "projectGuidance": {
+      "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
+      "assigneeMapping": {},
+      "priorityRubric": null
+    }
+  }
+]

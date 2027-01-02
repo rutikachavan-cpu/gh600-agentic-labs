@@ -17,7 +17,7 @@ The official page was unavailable during this planning pass. This crosswalk maps
 
 ## Running scenario
 
-Learners improve a small TypeScript issue-tracker project while authoring GitHub Agentic Workflows that help triage issue reports. They begin with local fixtures and can optionally connect the workflow to a disposable GitHub repository. The capstone classifies an issue, suggests labels and an assignee, drafts a response, and waits for a person to approve any write.
+Learners improve a small browser-based task-tracker app while authoring GitHub Agentic Workflows that help triage reports about it. Learners can open the hosted [sample app](https://rutikachavan-cpu.github.io/gh600-agentic-labs/) directly in a browser, with no local install. They begin with synthetic issue fixtures and can optionally connect a workflow to a disposable GitHub repository. The capstone classifies an issue, suggests labels and an assignee, drafts a response, and waits for a person to approve any write.
 
 ## Lab sequence
 
