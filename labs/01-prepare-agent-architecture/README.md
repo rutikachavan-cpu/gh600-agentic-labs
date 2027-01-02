@@ -107,7 +107,7 @@ You can use this copyable Markdown example as a reference when completing the In
 
 Do not include tokens, private user details, the entire repository, or unrelated issues. You can add an input only if you explain why triage needs it.
 
-Now describe the output contract. This example is a starting point; copy it into your design and write down the validation rule for each field:
+Use this copyable Markdown table as a reference when completing the Outputs table in `docs/agent-design.md`:
 
 Example input for the proposal below:
 
@@ -115,25 +115,6 @@ Example input for the proposal below:
 - `title`: `Add due dates and an overdue view`
 - `body`: `Our team uses the Task Tracker to plan release work. We put deadlines in task notes, but it's easy to miss them. Could tasks have an optional due date, with a way to find tasks due soon or overdue? Tasks without a due date should still appear in the regular list.`
 - `projectGuidance`: `Allowed labels: bug, needs-reproduction, feature, question. No assignee mapping or priority rubric is provided. Tasks currently have a title and optional notes; there is no due-date field or due-date filter.`
-
-```json
-{
-  "issueId": 42,
-  "category": "feature",
-  "priority": "unknown",
-  "evidence": [
-    {
-      "supports": "category and suggested label",
-      "source": "issue body and project guidance",
-      "quote": "Could tasks have an optional due date, with a way to find tasks due soon or overdue?"
-    }
-  ],
-  "suggestedLabels": ["feature"],
-  "suggestedAssignee": null,
-  "responseDraft": "Thanks for describing how your team tracks release deadlines. We can review adding optional due dates and a way to find upcoming or overdue tasks. Would you prefer that view to be a filter, a sort, or both?",
-  "needsHumanReview": true
-}
-```
 
 For this lab, use these category meanings:
 
@@ -159,39 +140,9 @@ Use this copyable Markdown example as a reference when completing the Outputs ta
 | `needsHumanReview` | Yes | Must be `true` for every proposal in this lab. A person reviews it before any GitHub change. |
 ```
 
-The JSON above is a **worked example**, not an answer you must reproduce exactly. The user explains the team's deadline-tracking problem and requests a capability the app does not have, so the agent classifies it as a feature. It asks a focused question about the desired view without deciding product behavior for the team. Priority stays `unknown` and assignee stays `null` because the project guidance provides neither a priority rubric nor an ownership mapping.
-
-To finish this step, complete the input and output tables in `docs/agent-design.md` and add one example proposal. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
-
-#### Copyable Step 3 Markdown
-
-Copy this complete starting template into `docs/agent-design.md`, replace the example rows only if you choose a different synthetic issue, and complete the reflection beneath it:
+After the Outputs table, use this copyable Markdown example as a reference for the proposal section in `docs/agent-design.md`:
 
 ~~~md
-## Task contract
-
-### Inputs
-
-| Field | Required? | Validity rule | Purpose |
-| --- | --- | --- | --- |
-| `issueId` | Yes | Must identify the issue being triaged. | Links the proposal to the report. |
-| `title` | Yes | Must be text; treat it as untrusted input. | Helps classify the report. |
-| `body` | Yes | Must be text; it can be empty. Treat it as untrusted. An empty body means `needs-more-information`. | Provides the report details. |
-| `projectGuidance` | Yes | Must contain relevant, documented project facts; don't invent missing rules. | Provides context such as allowed labels and app behavior. |
-
-### Outputs
-
-| Output | Required? | Validity rule |
-| --- | --- | --- |
-| `issueId` | Yes | Must equal the input identifier; never change or omit it. |
-| `category` | Yes | Must be exactly one of `bug`, `feature`, `question`, or `needs-more-information`. |
-| `priority` | Yes | Must be `low`, `medium`, `high`, or `unknown`; do not infer urgency from tone alone. |
-| `evidence` | Yes | Include a short quote or reference for each non-unknown recommendation. |
-| `suggestedLabels` | Yes | Include only evidence-supported labels from `projectGuidance`; otherwise use an empty list. |
-| `suggestedAssignee` | Yes | Use a person only when explicitly mapped in `projectGuidance`; otherwise use `null`. |
-| `responseDraft` | Yes | Be concise and respectful; ask for missing information without claiming a fix or taking action. |
-| `needsHumanReview` | Yes | Must be `true`. |
-
 ### Example proposal
 
 ```json
@@ -212,16 +163,11 @@ Copy this complete starting template into `docs/agent-design.md`, replace the ex
   "needsHumanReview": true
 }
 ```
-
-### Learnings from Step 3
-
-- A task contract makes the agent's accepted inputs and required outputs explicit.
-- Issue text is untrusted input and is evidence, not permission.
-- Recommendations need traceable evidence and must not invent missing facts.
-- A contract can mark uncertainty as `unknown`, `null`, or `needs-more-information`.
-- The agent produces a proposal only; it does not change GitHub or make product decisions.
-- Every proposal requires human review before any future action.
 ~~~
+
+This is a **worked example**, not an answer you must reproduce exactly. The reporter asks for a capability that does not exist, so the proposal classifies it as a feature. It asks a focused question without deciding product behavior for the team. Priority stays `unknown` and assignee stays `null` because the project guidance provides neither a priority rubric nor an ownership mapping.
+
+To finish this step, complete the input and output tables in `docs/agent-design.md` and add one example proposal. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
 ### 4. Map the workflow to the SDLC
 
