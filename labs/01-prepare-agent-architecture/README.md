@@ -51,14 +51,18 @@ In your disposable practice copy, create a branch named `lab/01-agent-architectu
 
 ### 2. Try the Task Tracker and reproduce the mock report
 
-Before designing an agent, learn what the app actually does. <a href="https://rutikachavan-cpu.github.io/gh600-agentic-labs/" target="_blank" rel="noopener noreferrer">Open the Task Tracker in a new tab</a> and do this short practice run:
+Before designing an agent, learn what the app actually does. <a href="https://rutikachavan-cpu.github.io/gh600-agentic-labs/" target="_blank" rel="noopener noreferrer">Open the Task Tracker in a new tab</a>. Wait for the **Task Tracker** page to load.
 
-1. Add a task titled `Prepare demo`; optionally add the note `Show the task tracker to the team`.
-2. Confirm it appears in the task list and the counter says `1 active`.
-3. Change **Show** from **All** to **Completed**. The task is no longer shown.
-4. Change **Show** to **Active** or **All**. `Prepare demo` appears again.
+For predictable results, start with an empty task list. If you already have tasks, click **Delete** on each one first. You should see `No tasks yet. Add one above to get started.` Then use the **Add a task** form:
 
-The task did not get deleted: **Completed** is a view filter, so it hides active tasks. This observation is the evidence for the mock issue below. You can leave the task in the app or delete it when finished.
+1. In the required **Task** field, type `Prepare demo`.
+2. In the optional **Notes** field, type `Show the task tracker to the team`.
+3. Click **Add task** once.
+4. Look under **Tasks**. `Prepare demo` should appear with its note, and the count should say `1 active`.
+5. In the **Show** dropdown beside the task list, select **Completed**. `Prepare demo` is no longer visible; the page says no tasks match the filter.
+6. Change **Show** to **Active** or **All**. `Prepare demo` appears again with its note.
+
+The task was not deleted: **Completed** is a view filter, so it hides active tasks. Switching back to **Active** or **All** shows that the same task is still there. The app saves tasks in this browser, so refreshing the page is also safe; the task should remain. This observation is the evidence for the mock issue below. You can leave the task in the app or click its **Delete** button when finished.
 
 Now read the synthetic issue the agent will triage:
 
@@ -67,6 +71,8 @@ Now read the synthetic issue the agent will triage:
 > I added "Prepare demo" and it disappeared when I selected Completed. Is it deleted? Please restore it.
 
 The learner's observation and the app's documented behavior suggest this is a **question**, not a confirmed bug. This gives you the "why" behind the exercise: a triage agent should compare a report with known project behavior, avoid labeling expected behavior as a defect, and explain the behavior without pretending to make a change. The example remains synthetic; no real GitHub issue is created.
+
+**What you practiced:** You created real app data, changed a view filter, observed the result, and checked whether the task was actually lost. In the later design steps, use that observation as evidence when defining what information the agent receives and what response it should propose.
 
 ### 3. Write the task contract
 
