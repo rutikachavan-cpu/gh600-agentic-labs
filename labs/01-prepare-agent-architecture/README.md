@@ -205,7 +205,9 @@ In `docs/agent-design.md`, add a section called `## SDLC placement and plan-act-
 
 Then add two or three sentences explaining how the phases differ. In particular, explain why **Act** means preparing a proposal in this lab, while implementing due dates or changing GitHub would require a separate human decision.
 
-For example for your reference
+Example for your reference- You can use this copyable Markdown example as a reference when completing
+
+```md
 ## SDLC placement and plan-act-evaluate
 
 | Phase | What happens for Issue #42? | Output or check | Who owns the next decision? |
@@ -215,6 +217,7 @@ For example for your reference
 | Evaluate | Check that the proposal follows the output contract, that its evidence comes from the issue or project guidance, and that it does not guess priority or ownership. | A contract-check result. Unsupported recommendations remain `unknown`, `null`, or empty; the proposal still requires human review. | A human decides whether to accept, revise, or ask for more information. |
 | Human action | The team may clarify the desired view, decide whether to pursue the feature, or defer it. | A recorded human decision; no product decision or GitHub write is made automatically. | The product team or authorized issue owner. |
 
+```
 Plan defines the bounded task and identifies what is unclear. Act prepares the triage proposal, while Evaluate checks it against the contract and evidence. A human—not the agent—decides what to do about the feature or makes any later changes.
 
 
