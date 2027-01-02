@@ -139,4 +139,17 @@ Record enough information to understand this specific triage decision:
 - Human decision about whether to clarify, accept, revise, or defer the request.
 
 Do not record secrets or unnecessary personal data.
+## Design decisions and trade-offs — Issue #42
+
+### Proposal instead of automatic changes
+The agent classifies Issue #42 as a feature request, suggests the allowed `feature` label, and drafts a question about the due-date view. It does not apply the label, post a comment, assign anyone, or change the app. This keeps a human responsible for decisions, though it means triage is not fully automatic.
+
+### Limited context
+The agent receives the issue and relevant project guidance: the Task Tracker has no due-date field or view, and no priority rubric or assignee mapping is defined. This is enough to identify the request as a feature, but not enough to determine exactly how “due soon or overdue” should work. Keeping context limited reduces irrelevant or unsupported recommendations.
+
+### Handling uncertainty
+Priority remains `unknown` because no priority rubric is provided, and assignee remains `null` because no ownership mapping is documented. The response asks whether the due-date view should be a filter, a sort, or both rather than choosing for the team. This avoids guesses but requires a human or reporter to clarify the product requirement.
+
+### If permissions or mappings are added later
+An explicit assignee mapping could speed up routing, but it could become stale or direct work to the wrong person. Allowing the agent to write labels or comments could save time, but would increase the impact of mistakes or malicious issue text. Any such change should have documented rules, limited permissions, evaluation checks, and human approval before writes.
 
