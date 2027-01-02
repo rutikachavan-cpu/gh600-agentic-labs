@@ -124,23 +124,19 @@ The Issue #42 proposal passes review when:
 
 **Pass condition:** The proposal follows every expected result above. If it guesses priority or ownership, decides the view behavior, omits the undated-task requirement, or performs a write, the test fails.
 
-## Governance and traceability
+## Governance and traceability — Issue #42
 
-For Issue #42, the agent prepares a triage proposal only. It does not apply the `feature` label, assign a person, post a comment, close the issue, or change the Task Tracker app.
+The agent may recommend classifying Issue #42 as a feature, suggest the allowed `feature` label, and ask whether the due-date view should be a filter, a sort, or both. It must leave priority as `unknown`, assignee as `null`, and require human review. It must not change the issue or the Task Tracker app.
 
-1. A human reviews the proposal, its evidence, and the contract-check result.
-2. The human decides whether to accept, revise, request clarification, or defer the feature.
-3. If the team decides to implement optional due dates, an engineer makes the change on a branch and opens a pull request.
-4. Required checks and authorized human approval happen before the change is merged. Any GitHub write requires explicit human approval and appropriate permissions.
+A human reviewer checks the proposal and decides whether to accept it, revise it, ask the reporter to clarify the desired view, or defer the request. If the team later chooses to build the feature, an engineer implements it on a branch and submits a pull request for review. Required checks and authorized human approval happen before merge.
 
-To make the triage decision traceable, record:
+Record enough information to understand this specific triage decision:
 
-- Issue identifier: `42`
-- Workflow or prompt version
-- Relevant project guidance used
-- Evidence cited in the proposal
-- Proposal and contract-check result
-- Human decision and any follow-up action
+- Issue: `#42 — Add due dates and an overdue view`
+- Project guidance used: current app has no due-date field or view; allowed labels are `bug`, `needs-reproduction`, `feature`, and `question`; no priority rubric or assignee mapping is provided.
+- Evidence: the reporter requests optional due dates and a way to find tasks due soon or overdue, and says undated tasks should remain in the regular list.
+- Proposal and contract-check result, including why priority is `unknown` and assignee is `null`.
+- Human decision about whether to clarify, accept, revise, or defer the request.
 
 Do not record secrets or unnecessary personal data.
 
