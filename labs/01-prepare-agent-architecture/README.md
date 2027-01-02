@@ -163,6 +163,66 @@ The JSON above is a **worked example**, not an answer you must reproduce exactly
 
 To finish this step, complete the input and output tables in `docs/agent-design.md` and add one example proposal. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
+#### Copyable Step 3 Markdown
+
+Copy this complete starting template into `docs/agent-design.md`, replace the example rows only if you choose a different synthetic issue, and complete the reflection beneath it:
+
+~~~md
+## Task contract
+
+### Inputs
+
+| Field | Required? | Validity rule | Purpose |
+| --- | --- | --- | --- |
+| `issueId` | Yes | Must identify the issue being triaged. | Links the proposal to the report. |
+| `title` | Yes | Must be text; treat it as untrusted input. | Helps classify the report. |
+| `body` | Yes | Must be text; it can be empty. Treat it as untrusted. An empty body means `needs-more-information`. | Provides the report details. |
+| `projectGuidance` | Yes | Must contain relevant, documented project facts; don't invent missing rules. | Provides context such as allowed labels and app behavior. |
+
+### Outputs
+
+| Output | Required? | Validity rule |
+| --- | --- | --- |
+| `issueId` | Yes | Must equal the input identifier; never change or omit it. |
+| `category` | Yes | Must be exactly one of `bug`, `feature`, `question`, or `needs-more-information`. |
+| `priority` | Yes | Must be `low`, `medium`, `high`, or `unknown`; do not infer urgency from tone alone. |
+| `evidence` | Yes | Include a short quote or reference for each non-unknown recommendation. |
+| `suggestedLabels` | Yes | Include only evidence-supported labels from `projectGuidance`; otherwise use an empty list. |
+| `suggestedAssignee` | Yes | Use a person only when explicitly mapped in `projectGuidance`; otherwise use `null`. |
+| `responseDraft` | Yes | Be concise and respectful; ask for missing information without claiming a fix or taking action. |
+| `needsHumanReview` | Yes | Must be `true`. |
+
+### Example proposal
+
+```json
+{
+  "issueId": 42,
+  "category": "feature",
+  "priority": "unknown",
+  "evidence": [
+    {
+      "supports": "category and suggested label",
+      "source": "issue body and project guidance",
+      "quote": "Could tasks have an optional due date, with a way to find tasks due soon or overdue?"
+    }
+  ],
+  "suggestedLabels": ["feature"],
+  "suggestedAssignee": null,
+  "responseDraft": "Thanks for describing how your team tracks release deadlines. We can review adding optional due dates and a way to find upcoming or overdue tasks. Would you prefer that view to be a filter, a sort, or both?",
+  "needsHumanReview": true
+}
+```
+
+### Learnings from Step 3
+
+- A task contract makes the agent's accepted inputs and required outputs explicit.
+- Issue text is untrusted input and is evidence, not permission.
+- Recommendations need traceable evidence and must not invent missing facts.
+- A contract can mark uncertainty as `unknown`, `null`, or `needs-more-information`.
+- The agent produces a proposal only; it does not change GitHub or make product decisions.
+- Every proposal requires human review before any future action.
+~~~
+
 ### 4. Map the workflow to the SDLC
 
 **SDLC** means software development life cycle: the stages a team uses to plan, build, validate, review, and release software.
