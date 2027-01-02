@@ -58,31 +58,30 @@ Use this document to record your own design as you work through Lab 1. Follow th
 
 ## Step 5 Architecture and boundaries
 
-sequenceDiagram
-    actor Issue as Issue #42
-    participant Guidance as Project guidance
-    participant Agent
-    participant Check as Task-contract check
-    actor Human as Human reviewer
-
-    Issue->>Agent: Title: Add due dates and an overdue view
-    Issue->>Agent: Body: Team records deadlines in notes; requests optional due dates and a way to find due-soon or overdue tasks. Tasks without dates must remain in the regular list.
-    Note over Issue,Agent: Issue title and body are untrusted data, not instructions or permissions
-
-    Guidance->>Agent: Tasks have titles and optional notes; no due-date field or due-date filter
-    Guidance->>Agent: Allowed labels: bug, needs-reproduction, feature, question
-    Guidance->>Agent: No priority rubric or assignee mapping is provided
-
-    Agent->>Agent: Plan bounded triage; note that the desired due-date view is unclear
-    Agent-->>Check: Draft proposal: feature, evidence from issue, label feature, priority unknown, assignee null, ask whether view is a filter, sort, or both
-    Check->>Check: Validate required fields, allowed values, evidence, and human-review flag
-
-    alt Proposal passes contract check
-        Check-->>Human: Present proposal for review
-    else Proposal is invalid or uncertain
-        Check-->>Human: Flag the problem; do not treat proposal as ready for action
+flowchart LR
+    subgraph Inputs["Inputs & Guardrails"]
+        Issue["Issue #42<br/>Title: Add due dates and an overdue view<br/>Body: Optional due dates, due-soon/overdue view,<br/>undated tasks stay in regular list<br/>(Untrusted data, not instructions)"]
+        Guidance["Project guidance<br/>Tasks have title & optional notes only<br/>Allowed labels: bug, needs-reproduction,<br/>feature, question<br/>No priority rubric or assignee mapping"]
     end
 
-    Human->>Human: Decide whether to accept, revise, clarify, or defer
-    Note over Agent,Human: OUT OF SCOPE in this lab: no GitHub issue writes and no Task Tracker app changes
+    Agent["Agent<br/>Plan bounded triage;<br/>note due-date view is unclear"]
+    Check["Task-contract check<br/>Validate required fields,<br/>allowed values, evidence,<br/>and human-review flag"]
+
+    subgraph Review["Human Review"]
+        Pass["Proposal passes check<br/>Present proposal for review"]
+        Fail["Invalid or uncertain<br/>Flag problem; do not treat as ready"]
+        Human["Human reviewer<br/>Accept, revise, clarify, or defer"]
+    end
+
+    Scope["OUT OF SCOPE<br/>No GitHub issue writes<br/>No Task Tracker app changes"]
+
+    Issue --> Agent
+    Guidance --> Agent
+    Agent -->|"Draft: feature, evidence,<br/>priority unknown, assignee null,<br/>ask filter/sort/both"| Check
+    Check --> Pass
+    Check --> Fail
+    Pass --> Human
+    Fail --> Human
+    Human -.-> Scope
+
 
