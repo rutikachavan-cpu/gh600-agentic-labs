@@ -1,12 +1,13 @@
 [
   {
     "issueId": 42,
-    "title": "Saved tasks disappear after refresh",
-    "body": "I added a task and saw it in the list. After refreshing the page, it was gone.",
+    "title": "Add due dates and an overdue view",
+    "body": "Our team uses the Task Tracker to plan release work. We put deadlines in task notes, but it's easy to miss them. Could tasks have an optional due date, with a way to find tasks due soon or overdue? Tasks without a due date should still appear in the regular list.",
     "projectGuidance": {
       "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
       "assigneeMapping": {},
-      "priorityRubric": null
+      "priorityRubric": null,
+      "behavior": "Tasks currently have a title and optional notes; there is no due-date field or due-date filter."
     }
   },
   {
