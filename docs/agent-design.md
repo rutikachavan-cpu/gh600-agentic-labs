@@ -46,3 +46,28 @@ Use this document to record your own design as you work through Lab 1. Follow th
   "needsHumanReview": true
 }
 ```
+
+## Architecture and boundaries
+
+```mermaid
+sequenceDiagram
+    actor Issue as Issue #42
+    participant Guidance as Project guidance
+    participant Agent
+    participant Check as Contract check
+    actor Human as Human reviewer
+
+    Issue->>Agent: Title and body (untrusted input)
+    Guidance->>Agent: Relevant app behavior and allowed labels
+    Agent->>Agent: Plan bounded triage
+    Agent-->>Check: Draft proposal
+    Check->>Check: Validate fields, evidence, and recommendations
+    alt Proposal passes checks
+        Check-->>Human: Present proposal for review
+    else Proposal is invalid or uncertain
+        Check-->>Human: Flag the issue; do not treat proposal as ready
+    end
+    Human->>Human: Decide whether to accept, revise, clarify, or defer
+
+    Note over Agent,Human: Lab boundary: no GitHub issue writes and no Task Tracker app changes
+```
