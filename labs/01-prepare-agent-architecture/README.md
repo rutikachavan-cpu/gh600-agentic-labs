@@ -24,7 +24,7 @@ The agent must not write comments, apply labels, assign people, change code, or 
 
 ## What you will produce
 
-Create `docs/agent-design.md` in your practice copy of the repository. It should contain:
+Use `docs/agent-design.md` as your working design document. It starts with only a title so you can build your own design as you complete the steps; do not treat it as a completed answer. By the end, it should contain:
 
 1. The agent's purpose, non-goals, trigger, and SDLC stage.
 2. A task contract with inputs, outputs, and measurable success criteria.
@@ -76,7 +76,7 @@ This is a **feature request**, not a bug report: the requester describes a real 
 
 ### 3. Write the task contract
 
-In `docs/agent-design.md`, add two small tables: one says what information the agent receives; the other says what it must return. For every field, state whether it is required and what makes it valid. You are specifying the agreement between the agent and the rest of the workflow—not writing code or configuring a real agent.
+In `docs/agent-design.md`, add two small tables: one says what information the agent receives; the other says what it must return. For every field, state whether it is required and what makes it valid. Use the Issue #42 scenario below to make your own contract; the examples here explain the task, but the design document should contain your own decisions. You are specifying the agreement between the agent and the rest of the workflow—not writing code or configuring a real agent.
 
 Use the mock **Issue #42** above (also available in [`sample-app/fixtures/issues.json`](../../sample-app/fixtures/issues.json)) as your concrete example. The tasks you created and the missing due-date capability you observed are context for understanding the report; the agent's contract still uses the issue fields and project guidance below.
 
