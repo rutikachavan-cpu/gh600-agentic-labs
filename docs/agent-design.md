@@ -56,3 +56,24 @@ Use this document to record your own design as you work through Lab 1. Follow th
 | Evaluate | Check that the proposal follows the output contract, that its evidence comes from the issue or project guidance, and that it does not guess priority or ownership. | A contract-check result. Unsupported recommendations remain `unknown`, `null`, or empty; the proposal still requires human review. | A human decides whether to accept, revise, or ask for more information. |
 | Human action | The team may clarify the desired view, decide whether to pursue the feature, or defer it. | A recorded human decision; no product decision or GitHub write is made automatically. | The product team or authorized issue owner. |
 
+
+```mermaid
+flowchart LR
+    Issue["Issue #42<br/>Title and body (untrusted input)"]
+    Guidance["Relevant project guidance<br/>Known app behavior and allowed labels"]
+    Plan["Agent plans bounded triage"]
+    Proposal["Agent drafts triage proposal<br/>Category, evidence, recommendations, response"]
+    Check{"Check proposal<br/>against task contract"}
+    Reviewer["Human reviewer"]
+    Decision["Human decides what happens next"]
+    OutOfScope["OUT OF SCOPE in this lab<br/>No issue writes or app changes"]
+
+    Issue --> Plan
+    Guidance --> Plan
+    Plan --> Proposal
+    Proposal --> Check
+    Check -->|Valid| Reviewer
+    Check -->|Invalid or uncertain| Reviewer
+    Reviewer --> Decision
+    Proposal -. "No automatic actions" .-> OutOfScope
+
