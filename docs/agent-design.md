@@ -20,13 +20,13 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 ```json
 {
   "issueId": 42,
-  "title": "My new task disappeared",
-  "body": "I added \"Prepare demo\" and it disappeared when I selected Completed. Is it deleted? Please restore it.",
+  "title": "Add due dates and an overdue view",
+  "body": "Our team uses the Task Tracker to plan release work. We put deadlines in task notes, but it's easy to miss them. Could tasks have an optional due date, with a way to find tasks due soon or overdue? Tasks without a due date should still appear in the regular list.",
   "projectGuidance": {
     "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
     "assigneeMapping": {},
     "priorityRubric": null,
-    "behavior": "The Completed filter shows only completed tasks. Changing filters does not delete tasks."
+    "behavior": "Tasks currently have a title and optional notes; there is no due-date field or due-date filter."
   }
 }
 ```
@@ -36,18 +36,18 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 ```json
 {
   "issueId": 42,
-  "category": "question",
+  "category": "feature",
   "priority": "unknown",
   "evidence": [
     {
-      "supports": "category and response",
-      "source": "issue body and project guidance",
-      "quote": "It disappeared when I selected Completed. Is it deleted?"
+      "supports": "category",
+      "source": "issue body",
+      "quote": "Could tasks have an optional due date, with a way to find tasks due soon or overdue?"
     }
   ],
-  "suggestedLabels": ["question"],
+  "suggestedLabels": ["feature"],
   "suggestedAssignee": null,
-  "responseDraft": "The Completed filter only shows tasks marked complete; changing the filter does not delete your task. Try switching to All or Active to see \"Prepare demo\" again.",
+  "responseDraft": "Thanks for describing how your team tracks release deadlines. We can review adding optional due dates and a way to find upcoming or overdue tasks. Would you prefer that view to be a filter, a sort, or both?",
   "needsHumanReview": true
 }
 ```
@@ -65,4 +65,4 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 | `responseDraft` | String | Keep it concise, respectful, and grounded in the issue. Ask for specific missing information when useful; do not claim to have taken action. |
 | `needsHumanReview` | Boolean | Must be `true` for every proposal in this lab. A person reviews the proposal before any GitHub change. |
 
-The example classifies this as a question, not a bug: the user asks whether the task was deleted, and the observed behavior matches the documented Completed-filter behavior. It suggests the `question` label because it is allowed. Priority stays unknown because no rubric was supplied, and assignee stays null because no ownership mapping was supplied. The response explains how to find the task again without claiming to change anything.
+The example classifies this as a feature request because due dates and a due-date view are absent from the current app. It suggests the `feature` label because it is allowed. Priority stays unknown because no rubric was supplied, and assignee stays null because no ownership mapping was supplied. The response acknowledges the use case and asks a focused design question without promising or implementing a change.
