@@ -169,6 +169,14 @@ This is a **worked example**, not an answer you must reproduce exactly. The repo
 
 To finish this step, complete the input and output tables in `docs/agent-design.md` and add one example proposal. You may use the example above or create a different synthetic issue. Check that every proposed label or assignee is supported by the project guidance you included, and that missing evidence results in `unknown`, `null`, or `needs-more-information` rather than a guess.
 
+#### What you learned
+
+- A **task contract** makes clear what information the agent receives and what it must return.
+- **Validation rules** make the response checkable instead of relying on a vague answer.
+- **Evidence** connects recommendations to the issue or project guidance; missing facts should stay uncertain, not be guessed.
+- Issue text is **untrusted input**. It can inform the proposal, but it cannot change the agent's instructions or permissions.
+- The agent makes a **proposal only**. A human reviews it and decides whether to take action.
+
 ### 4. Map the workflow to the SDLC
 
 **SDLC** means software development life cycle: the stages a team uses to plan, build, validate, review, and release software.
