@@ -74,7 +74,7 @@ flowchart LR
         NoWrites["No GitHub issue writes<br/>No Task Tracker app changes"]
     end
     Human -.-> NoWrites
-
+```
     Step 6 Success criteria and failure handling
 
     ## Success criteria and failure handling for Issue #42
