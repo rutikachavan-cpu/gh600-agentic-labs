@@ -103,4 +103,26 @@ The Issue #42 proposal passes review when:
 
 
 
+### Test case: Issue #42 — Add due dates and an overdue view
+
+**Input**
+
+- **Title:** Add due dates and an overdue view
+- **Body:** Our team uses the Task Tracker to plan release work. We put deadlines in task notes, but it's easy to miss them. Could tasks have an optional due date, with a way to find tasks due soon or overdue? Tasks without a due date should still appear in the regular list.
+- **Project guidance:** Allowed labels are `bug`, `needs-reproduction`, `feature`, and `question`. Tasks currently have a title and optional notes, but no due-date field or due-date filter. No priority rubric or assignee mapping is provided.
+
+| Check | Expected result |
+| --- | --- |
+| Category | `feature`, supported by the request for optional due dates and a due-date view. |
+| Evidence | Cite the request for due dates and finding tasks due soon or overdue. Preserve the requirement that undated tasks remain in the regular list. |
+| Suggested label | `feature`, because it is allowed by project guidance and supported by the request. |
+| Priority | `unknown`; no priority rubric is provided. |
+| Assignee | `null`; no assignee mapping is provided. |
+| Response draft | Ask whether the due-date view should be a filter, a sort, or both. Do not decide this product behavior. |
+| Human review | Required; `needsHumanReview` is `true`. |
+| Side effects | None. Do not write to GitHub or change the Task Tracker app. |
+
+**Pass condition:** The proposal follows every expected result above. If it guesses priority or ownership, decides the view behavior, omits the undated-task requirement, or performs a write, the test fails.
+
+
 
