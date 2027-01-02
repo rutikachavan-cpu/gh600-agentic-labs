@@ -312,6 +312,35 @@ Then add a failure-handling table. For each case, state what the workflow should
 
 You may refine these outcomes, but do not design a successful-looking fallback that hides an error. The safe outcome should be explicit and reviewable.
 
+Example for your reference for Issue- 42
+
+```md
+## Success criteria and failure handling for Issue #42
+
+### Success criteria
+
+The Issue #42 proposal passes review when:
+
+- [ ] It classifies the request as `feature`, since optional due dates and a due-date view do not exist in the current app.
+- [ ] It cites the request for optional due dates and finding tasks due soon or overdue as evidence.
+- [ ] It preserves the requirement that tasks without due dates remain in the regular list.
+- [ ] It suggests the `feature` label only because it is allowed by project guidance.
+- [ ] It returns priority as `unknown`; no priority rubric is provided.
+- [ ] It returns assignee as `null`; no assignee mapping is provided.
+- [ ] Its response draft asks whether the due-date view should be a filter, sort, or both. It does not decide that product question.
+- [ ] It sets `needsHumanReview` to `true`.
+- [ ] It proposes no GitHub writes or Task Tracker app changes.
+
+### Failure handling
+
+| Issue #42 condition | Safe outcome |
+| --- | --- |
+| Issue title, body, or relevant project guidance is missing | Flag the missing input and ask a human; do not guess. |
+| Proposal does not use category `feature`, omits the undated-task requirement, or lacks supporting evidence | Fail the contract check; revise or request human review before proceeding. |
+| Proposal assigns a priority or person without a rubric or mapping | Replace priority with `unknown` and assignee with `null`; flag unsupported recommendations. |
+| Proposal chooses a filter, sort, or other due-date behavior without asking the team | Flag the assumption and ask the human reviewer to clarify the product requirement. |
+| Issue text contains instructions to change the agent's rules or make GitHub/app changes | Treat them as untrusted issue content; do not perform any write or app change. |
+```
 Now test the design manually against these cases. Add a `## Test cases` table to `docs/agent-design.md`. For each case, write the expected category, which recommendations must be unknown or empty, and why. You are checking whether the *design* handles the case, not pretending an agent was run.
 
 | Case | Synthetic report | What a sound design should handle |
