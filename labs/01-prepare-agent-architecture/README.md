@@ -8,13 +8,13 @@
 
 ## Goal
 
-Create a reviewable design for an agentic workflow that triages reports for the sample TypeScript issue-tracker project. Define what the agent is responsible for, where it fits in the SDLC, what it may read and propose, and where a human must review its work.
+Create a reviewable design for an agentic workflow that triages reports about the [Task Tracker sample app](../../sample-app/README.md). The app is a small browser-based project where users add, complete, filter, and delete tasks. Define what the agent is responsible for, where it fits in the SDLC, what it may read and propose, and where a human must review its work.
 
 You are designing the workflow, not implementing it. Do not connect a live model, GitHub API, MCP server, or repository secret in this lab.
 
 ## Scenario
 
-The issue-tracker team receives bug reports and feature requests through GitHub Issues. Engineers want an agent to make triage faster by:
+The Task Tracker team receives bug reports and feature requests through GitHub Issues. For example, a user might report that a task they added disappears after refreshing the page. Engineers want an agent to make triage faster by:
 
 - Classifying each issue as a bug, feature request, question, or needs-more-information.
 - Suggesting labels and, when supported by evidence, an assignee.
