@@ -124,5 +124,23 @@ The Issue #42 proposal passes review when:
 
 **Pass condition:** The proposal follows every expected result above. If it guesses priority or ownership, decides the view behavior, omits the undated-task requirement, or performs a write, the test fails.
 
+## Governance and traceability
 
+For Issue #42, the agent prepares a triage proposal only. It does not apply the `feature` label, assign a person, post a comment, close the issue, or change the Task Tracker app.
+
+1. A human reviews the proposal, its evidence, and the contract-check result.
+2. The human decides whether to accept, revise, request clarification, or defer the feature.
+3. If the team decides to implement optional due dates, an engineer makes the change on a branch and opens a pull request.
+4. Required checks and authorized human approval happen before the change is merged. Any GitHub write requires explicit human approval and appropriate permissions.
+
+To make the triage decision traceable, record:
+
+- Issue identifier: `42`
+- Workflow or prompt version
+- Relevant project guidance used
+- Evidence cited in the proposal
+- Proposal and contract-check result
+- Human decision and any follow-up action
+
+Do not record secrets or unnecessary personal data.
 
