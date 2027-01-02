@@ -254,6 +254,29 @@ Issue + project guidance -> agent plans and drafts -> proposal -> contract check
 
 Adapt the flow to show the components and handoffs in your design. Mark issue title/body as untrusted input. Make it possible to see where the proposal is checked and where human approval would be needed before any future write.
 
+Example for your reference- for issue-42 
+
+```md
+##```mermaid
+flowchart LR
+    Issue["Issue #42 (untrusted input)<br/>Title: Add due dates and an overdue view<br/>Body: Optional due dates, due-soon/overdue view,<br/>undated tasks stay in regular list"] --> Agent["Agent<br/>Plan bounded triage;<br/>note due-date view ambiguity"]
+    Guidance["Project guidance<br/>Tasks: title & optional notes only<br/>Allowed labels: bug, needs-reproduction,<br/>feature, question<br/>No priority rubric or assignee mapping"] --> Agent
+
+    Agent -->|"Draft: feature, evidence,<br/>priority: unknown, assignee: null,<br/>ask filter/sort/both"| Check["Task-contract check<br/>Validate required fields,<br/>allowed values, evidence,<br/>and human-review flag"]
+
+    Check --> Pass["Pass: Present proposal for review"]
+    Check --> Fail["Fail: Flag problem;<br/>do not treat as ready for action"]
+
+    Pass --> Human["Human reviewer<br/>Accept, revise, clarify, or defer"]
+    Fail --> Human
+
+    subgraph Scope["Out of scope"]
+        NoWrites["No GitHub issue writes<br/>No Task Tracker app changes"]
+    end
+    Human -.-> NoWrites
+```
+    
+
 Use this table to document the trust boundary:
 
 | Resource or action | Needed in this design? | Boundary |
