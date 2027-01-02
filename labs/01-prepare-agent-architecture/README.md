@@ -388,6 +388,30 @@ Add a `## Governance and traceability` section. Describe how a later implementat
 
 Then list the minimum information needed to reconstruct a triage decision: issue identifier, workflow or prompt version, relevant evidence, proposal, evaluation result, and human decision. Explain that secrets and unnecessary personal data must not be recorded.
 
+Example for your reference for Issue- 42
+
+```md
+## Governance and traceability
+
+For Issue #42, the agent prepares a triage proposal only. It does not apply the `feature` label, assign a person, post a comment, close the issue, or change the Task Tracker app.
+
+1. A human reviews the proposal, its evidence, and the contract-check result.
+2. The human decides whether to accept, revise, request clarification, or defer the feature.
+3. If the team decides to implement optional due dates, an engineer makes the change on a branch and opens a pull request.
+4. Required checks and authorized human approval happen before the change is merged. Any GitHub write requires explicit human approval and appropriate permissions.
+
+To make the triage decision traceable, record:
+
+- Issue identifier: `42`
+- Workflow or prompt version
+- Relevant project guidance used
+- Evidence cited in the proposal
+- Proposal and contract-check result
+- Human decision and any follow-up action
+
+Do not record secrets or unnecessary personal data.
+```
+
 ### 8. Review your design
 
 Review your document against the completion checklist below. If Copilot is available, you may ask it to critique the design for missing boundaries or ambiguous success criteria. This is optional: you can complete the lab without Copilot. Keep the final decisions yours, and do not ask it to implement the workflow in this lab.
