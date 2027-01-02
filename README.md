@@ -2,7 +2,7 @@
 
 Hands-on, exam-focused practice for engineers who already use GitHub Copilot and want to understand agentic workflow concepts by building them.
 
-> **[Open the Task Tracker app](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)** — after the first Pages deployment, try it in your browser; no install or account needed.
+> **<a href="https://rutikachavan-cpu.github.io/gh600-agentic-labs/" target="_blank" rel="noopener noreferrer">Open the Task Tracker app in a new tab</a>** — after the first Pages deployment, try it in your browser; no install or account needed.
 
 > **Planning draft:** The repository has a working sample app and an initial Domain 1 lab. The remaining labs and detailed exam-objective mapping still need to be developed and reviewed.
 
@@ -10,7 +10,7 @@ Hands-on, exam-focused practice for engineers who already use GitHub Copilot and
 
 - Six guided labs, one for each domain and its published exam weight.
 - One small task-tracker project that grows throughout the course.
-- A working browser-based task-tracker app is available in [`sample-app/`](sample-app/README.md); it runs locally with Node.js and has no package dependencies.
+- A working browser-based task-tracker app is available in [`sample-app/`](sample-app/README.md); no local install is needed.
 - GitHub Agentic Workflows and Copilot are the running workflow technology.
 - The capstone triages GitHub issues, suggests labels and an assignee, drafts a response, and waits for human approval before changes.
 - Each lab uses written instructions, expected results, and a completion checklist. GitHub Actions validation can be added later if useful.

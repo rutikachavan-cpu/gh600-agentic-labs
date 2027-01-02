@@ -6,7 +6,7 @@ The app gives learners a concrete project to discuss in agent design exercises. 
 
 ## Open the app
 
-After GitHub Pages is enabled and the deployment workflow completes, use the hosted app in your browser: **[Open Task Tracker](https://rutikachavan-cpu.github.io/gh600-agentic-labs/)**.
+After GitHub Pages is enabled and the deployment workflow completes, use the hosted app in your browser: **<a href="https://rutikachavan-cpu.github.io/gh600-agentic-labs/" target="_blank" rel="noopener noreferrer">Open Task Tracker in a new tab</a>**.
 
 No installation, Node.js, or GitHub account is required. Your tasks stay in this browser on this device; they are not uploaded or shared. Use the reset instructions below to clear them.
 
@@ -17,6 +17,7 @@ After merging the Pages workflow, a repository administrator should open **Setti
 This is intentionally a local learning app, not a production service:
 
 - Data stays in the current browser and device; there are no accounts, APIs, or server-side storage.
+- The **Completed** filter shows only completed tasks. Changing the filter only changes which tasks are visible; it does not delete tasks.
 - Clearing this site's browser storage deletes the tasks.
 - No credentials or network integrations are needed.
 

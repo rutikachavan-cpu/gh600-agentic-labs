@@ -20,12 +20,13 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 ```json
 {
   "issueId": 42,
-  "title": "Saved tasks disappear after refresh",
-  "body": "I added a task and saw it in the list. After refreshing the page, it was gone.",
+  "title": "My new task disappeared",
+  "body": "I added \"Prepare demo\" and it disappeared when I selected Completed. Is it deleted? Please restore it.",
   "projectGuidance": {
     "allowedLabels": ["bug", "needs-reproduction", "feature", "question"],
     "assigneeMapping": {},
-    "priorityRubric": null
+    "priorityRubric": null,
+    "behavior": "The Completed filter shows only completed tasks. Changing filters does not delete tasks."
   }
 }
 ```
@@ -35,18 +36,18 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 ```json
 {
   "issueId": 42,
-  "category": "bug",
+  "category": "question",
   "priority": "unknown",
   "evidence": [
     {
-      "supports": "category",
-      "source": "issue body",
-      "quote": "After refreshing the page, it was gone."
+      "supports": "category and response",
+      "source": "issue body and project guidance",
+      "quote": "It disappeared when I selected Completed. Is it deleted?"
     }
   ],
-  "suggestedLabels": ["bug"],
+  "suggestedLabels": ["question"],
   "suggestedAssignee": null,
-  "responseDraft": "Thanks for the report. Could you share which browser you used so we can try to reproduce this?",
+  "responseDraft": "The Completed filter only shows tasks marked complete; changing the filter does not delete your task. Try switching to All or Active to see \"Prepare demo\" again.",
   "needsHumanReview": true
 }
 ```
@@ -64,4 +65,4 @@ Do not provide credentials, private user details, unrelated issues, or the entir
 | `responseDraft` | String | Keep it concise, respectful, and grounded in the issue. Ask for specific missing information when useful; do not claim to have taken action. |
 | `needsHumanReview` | Boolean | Must be `true` for every proposal in this lab. A person reviews the proposal before any GitHub change. |
 
-The example classifies the report as a bug because it describes saved data disappearing. It suggests the `bug` label because that label is allowed. It leaves priority unknown because no rubric was supplied and leaves the assignee null because no ownership mapping was supplied.
+The example classifies this as a question, not a bug: the user asks whether the task was deleted, and the observed behavior matches the documented Completed-filter behavior. It suggests the `question` label because it is allowed. Priority stays unknown because no rubric was supplied, and assignee stays null because no ownership mapping was supplied. The response explains how to find the task again without claiming to change anything.
